@@ -18,3 +18,13 @@ export const UNIT_INFO: Record<UnitId, UnitInfo> = {
   unit4: { id: 'unit4', title: '排列数目', icon: <LayoutList />, color: 'pink', btnBg: 'bg-pink-600' },
   unit5: { id: 'unit5', title: '数列的规律', icon: <PlayCircle />, color: 'indigo', btnBg: 'bg-indigo-600' }
 };
+
+export const LEVEL_TITLES = [
+  "数学学徒", "运算新手", "逻辑小兵", "几何探险者", "代数骑士", 
+  "算术精英", "方程专家", "数学大师", "真理追寻者", "奥数宗师"
+];
+
+export const getLevelTitle = (level: number) => {
+  const index = Math.min(Math.floor((level - 1) / 2), LEVEL_TITLES.length - 1);
+  return LEVEL_TITLES[index];
+};

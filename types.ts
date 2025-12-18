@@ -11,6 +11,10 @@ export interface UserProfile {
   maxExp: number;
   coins: number;
   totalSolved: number;
+  achievements: string[];
+  bestCombo: number;
+  dailyProgress: number; // 今天做的题目数量
+  lastActive: string;    // YYYY-MM-DD
 }
 
 export interface LevelConfig {
@@ -30,6 +34,7 @@ export interface UnitInfo {
 }
 
 export interface Question {
+  type: 'choice' | 'input';
   question: string;
   answer: string;
   options: string[];

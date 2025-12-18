@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, X, MessageCircle } from 'lucide-react';
 import { getMathMotivation } from '../services/geminiService';
+import { sounds } from '../utils/audioUtils';
 
 const AITutor: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,6 +14,11 @@ const AITutor: React.FC = () => {
     }
   }, [isOpen]);
 
+  const toggleOpen = () => {
+    sounds.click();
+    setIsOpen(!isOpen);
+  };
+
   return (
     <div className="fixed bottom-6 right-6 z-50">
       {isOpen ? (
@@ -22,7 +28,7 @@ const AITutor: React.FC = () => {
               <Sparkles size={18} />
               <span className="font-bold">AI 数学小助手</span>
             </div>
-            <button onClick={() => setIsOpen(false)}><X size={18} /></button>
+            <button onClick={toggleOpen}><X size={18} /></button>
           </div>
           <div className="p-5">
             <div className="bg-blue-50 p-4 rounded-2xl text-blue-800 text-sm leading-relaxed border border-blue-100">
@@ -33,7 +39,7 @@ const AITutor: React.FC = () => {
         </div>
       ) : (
         <button 
-          onClick={() => setIsOpen(true)}
+          onClick={toggleOpen}
           className="w-14 h-14 bg-blue-600 text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all hover:scale-110 animate-float"
         >
           <Sparkles size={24} />
